@@ -7,6 +7,22 @@ const createItem = async (payload: ItemType) => {
   return { managekey, data };
 };
 
+const getitems = async (query: Record<string, any>) => {
+  const filter: Record<string, any> = {};
+  if (query.type) filter.type = query.type;
+  if (query.category) filter.category = query.category;
+
+  const items = await ItemModel.find(filter).sort({ date: "ascending" });
+  return items;
+};
+
+const getItem = async (id: string) => {
+  const item = await ItemModel.findById(id);
+  return item;
+};
+
 export const ItemService = {
   createItem,
+  getitems,
+  getItem,
 };
