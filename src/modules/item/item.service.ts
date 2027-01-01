@@ -21,8 +21,30 @@ const getItem = async (id: string) => {
   return item;
 };
 
+const updateItem = async (
+  id: string,
+  payload: Partial<ItemType>,
+  key: string,
+) => {
+  const isValidUser = await ItemModel.exists({ _id: id, managekey: key });
+  if (!isValidUser) throw new Error("Invalid Request");
+
+  const item = await ItemModel.findByIdAndUpdate(id, payload, {
+    returnDocument: "after",
+    runValidators: true,
+  });
+  return item;
+};
+
+const deleteItem = async (id: string) => {
+  const item = await ItemModel.findByIdAndDelete(id);
+  return item;
+};
+
 export const ItemService = {
   createItem,
   getitems,
   getItem,
+  updateItem,
+  deleteItem,
 };

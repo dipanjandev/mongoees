@@ -48,7 +48,7 @@ const itemSchema = new Schema(
       type: String,
       default: () => randomBytes(16).toString("hex"),
       unique: true,
-      imutable: true,
+      immutable: true,
       select: false,
     },
   },
