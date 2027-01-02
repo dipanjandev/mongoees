@@ -58,6 +58,6 @@ const itemSchema = new Schema(
 );
 
 export type ItemType = InferSchemaType<typeof itemSchema>;
-const ItemModel = model("items", itemSchema);
+const ItemModel = model("Item", itemSchema);
 
 export default ItemModel;

@@ -2,6 +2,7 @@ import express, { type ErrorRequestHandler } from "express";
 import cors from "cors";
 import ItemRouter from "./modules/item/item.route.ts";
 import mongoose from "mongoose";
+import ClaimRouter from "./modules/Claim/claim.route.ts";
 
 const app = express();
 
@@ -12,6 +13,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Other Routes
 app.use("/api/item", ItemRouter);
+app.use("/api/claim", ClaimRouter);
 
 app.get("/", (req, res) => {
   res.send("Hello World");
