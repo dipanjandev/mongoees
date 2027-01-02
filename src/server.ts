@@ -5,6 +5,8 @@ import env from "./config/env.ts";
 async function server() {
   try {
     await mongoose.connect(env.databaseUri as string);
+    mongoose.set("transactionAsyncLocalStorage", true);
+
     console.log("Database Connected");
 
     app.listen(env.port, () => {

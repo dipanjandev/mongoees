@@ -33,6 +33,10 @@ const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
     }));
   }
 
+  if (err instanceof mongoose.Error.CastError) {
+    message: `Invalid ${err.path}: ${err.value}`;
+  }
+
   res.status(status).send({
     message,
     error,
