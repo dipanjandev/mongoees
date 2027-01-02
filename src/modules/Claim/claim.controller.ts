@@ -7,6 +7,14 @@ const createClaim = async (req: Request, res: Response) => {
   res.send({ message: "claim created", data });
 };
 
+const getClaims = async (req: Request, res: Response) => {
+  const query = req.query;
+  const key = req.get("x-manage-key");
+  const data = await ClaimService.getClaims(query, key as string);
+  res.send({ message: "All Claim", data });
+};
+
 export const claimController = {
   createClaim,
+  getClaims,
 };
